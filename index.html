@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ترازپرداز — سامانه هوشمند انبار و حسابداری</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-layout" id="appLayout">
+    <!-- Mobile Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="منوی اصلی">
+      <div class="brand">
+        <div class="brand-main">
+          <div class="brand-logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2.5L3.5 7v10L12 21.5l8.5-4.5V7L12 2.5z"/>
+              <path d="M12 12l8.5-5"/>
+              <path d="M12 12v9.5"/>
+              <path d="M12 12L3.5 7"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>ترازپرداز</h1>
+            <span id="sidebarStoreName">فروشگاه نمونه پارس</span>
+          </div>
+        </div>
+        <button class="sidebar-toggle-btn desktop-collapse-btn" id="sidebarCollapseBtn" title="بستن / باز کردن منو" aria-label="تغییر وضعیت منو" aria-expanded="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <button class="sidebar-toggle-btn mobile-close-btn" id="sidebarCloseBtn" title="بستن منو" aria-label="بستن منو">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-item active" data-tab="dashboard" data-tooltip="نمای کلی" aria-label="نمای کلی">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="2"/><rect width="7" height="5" x="14" y="3" rx="2"/><rect width="7" height="9" x="14" y="12" rx="2"/><rect width="7" height="5" x="3" y="16" rx="2"/></svg>
+          <span class="nav-label">نمای کلی</span>
+        </button>
+
+        <button class="nav-item" data-tab="inventory" data-tooltip="انبار و کالاها" aria-label="انبار و کالاها">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/></svg>
+          <span class="nav-label">انبار و کالاها</span>
+          <span class="badge badge-danger" id="navLowStockBadge" style="display:none">0</span>
+        </button>
+
+        <button class="nav-item" data-tab="invoices" data-tooltip="خرید و فروش" aria-label="خرید و فروش">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
+          <span class="nav-label">خرید و فروش</span>
+        </button>
+
+        <button class="nav-item" data-tab="accounting" data-tooltip="صندوق و بانک" aria-label="صندوق و بانک">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+          <span class="nav-label">صندوق و بانک</span>
+        </button>
+
+        <button class="nav-item" data-tab="contacts" data-tooltip="مشتریان و همکاران" aria-label="مشتریان و همکاران">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span class="nav-label">مشتریان و همکاران</span>
+        </button>
+
+        <button class="nav-item" data-tab="reports" data-tooltip="گزارش سود و تراز" aria-label="گزارش سود و تراز">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m7 14 4-4 4 4 6-6"/><path d="M17 8h4v4"/></svg>
+          <span class="nav-label">گزارش سود و تراز</span>
+        </button>
+
+        <button class="nav-item" data-tab="settings" data-tooltip="تنظیمات" aria-label="تنظیمات">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span class="nav-label">تنظیمات</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="fiscal-year">
+          <span class="fiscal-label" id="sidebarFiscalYear">سال مالی ۱۴۰۵</span>
+          <span class="status-dot" title="سال مالی فعال"></span>
+        </div>
+        <div class="backup-actions">
+          <button class="btn btn-sm btn-outline" id="exportBackupBtn" aria-label="پشتیبان‌گیری">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+            <span class="btn-label">پشتیبان‌گیری</span>
+          </button>
+          <label class="btn btn-sm btn-outline" for="importBackupInput" aria-label="بازیابی اطلاعات">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/></svg>
+            <span class="btn-label">بازیابی</span>
+          </label>
+          <input type="file" id="importBackupInput" accept=".json" hidden />
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-right">
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="باز و بسته کردن منو" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+          </button>
+          <div class="page-heading">
+            <h2 id="pageTitle">نمای کلی</h2>
+            <span class="page-subtitle" id="pageSubtitle">خلاصه وضعیت امروز انبار و حساب‌های شما</span>
+          </div>
+        </div>
+
+        <div class="header-left">
+          <!-- Currency Display Unit Toggle -->
+          <button class="unit-toggle-btn" id="currencyUnitBtn" title="تغییر واحد نمایش بین تومان و ریال" aria-label="تغییر واحد پول">
+            <span id="currencyUnitLabel">تومان</span>
+          </button>
+
+          <div class="date-display" id="currentDateDisplay"></div>
+
+          <!-- Unified Quick Action Dropdown (Clean & Simple on All Screens) -->
+          <div class="quick-create-wrap" id="mobileQuickWrap">
+            <button class="btn btn-primary btn-sm quick-create-btn" id="mobileQuickBtn" aria-label="ثبت سریع" aria-expanded="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              <span class="quick-create-text">ثبت سریع</span>
+            </button>
+            <div class="mobile-quick-menu" id="mobileQuickMenu">
+              <button type="button" onclick="app.closeMobileQuickMenu(); app.openQuickInvoice('sale')">
+                <span class="qm-dot qm-emerald"></span>
+                <div>
+                  <strong>فاکتور فروش جدید</strong>
+                  <small>فروش کالا و کسر خودکار از انبار</small>
+                </div>
+              </button>
+              <button type="button" onclick="app.closeMobileQuickMenu(); app.openQuickInvoice('purchase')">
+                <span class="qm-dot qm-indigo"></span>
+                <div>
+                  <strong>فاکتور خرید جدید</strong>
+                  <small>ورود کالا به انبار و ثبت هزینه</small>
+                </div>
+              </button>
+              <button type="button" onclick="app.closeMobileQuickMenu(); app.openModal('transactionModal')">
+                <span class="qm-dot qm-amber"></span>
+                <div>
+                  <strong>دریافت / پرداخت وجه</strong>
+                  <small>ثبت سند نقدی یا بانکی در خزانه</small>
+                </div>
+              </button>
+              <button type="button" onclick="app.closeMobileQuickMenu(); app.openProductModal()">
+                <span class="qm-dot qm-slate"></span>
+                <div>
+                  <strong>تعریف کالای جدید</strong>
+                  <small>افزودن محصول جدید به انبار</small>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <button class="icon-btn" id="themeToggleBtn" title="تغییر تم روشن/تاریک" aria-label="تغییر تم">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Content Sections -->
+      <main class="content-area">
+        <!-- 1. DASHBOARD TAB -->
+        <section class="tab-panel active" id="tab-dashboard">
+          <!-- Friendly Quick Actions Strip -->
+          <div class="quick-cards-grid">
+            <button class="quick-card qc-primary" onclick="app.openQuickInvoice('sale')">
+              <div class="qc-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M12 8v6"/><path d="M9 11h6"/></svg>
+              </div>
+              <div class="qc-body">
+                <strong>فروش</strong>
+                <span>صدور فاکتور فروش</span>
+              </div>
+            </button>
+
+            <button class="quick-card qc-indigo" onclick="app.openQuickInvoice('purchase')">
+              <div class="qc-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              </div>
+              <div class="qc-body">
+                <strong>خرید</strong>
+                <span>ورود کالا به انبار</span>
+              </div>
+            </button>
+
+            <button class="quick-card qc-amber" onclick="app.openModal('transactionModal')">
+              <div class="qc-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+              </div>
+              <div class="qc-body">
+                <strong>خزانه</strong>
+                <span>ثبت دریافت یا پرداخت</span>
+              </div>
+            </button>
+
+            <button class="quick-card qc-slate" onclick="app.openProductModal()">
+              <div class="qc-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16h6"/><path d="M19 13v6"/><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"/><path d="m7.5 4.27 9 5.15"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" x2="12" y1="22" y2="12"/></svg>
+              </div>
+              <div class="qc-body">
+                <strong>کالا</strong>
+                <span>افزودن کالای جدید</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="stats-grid" id="dashboardStats"></div>
+
+          <div class="dashboard-grid">
+            <div class="card chart-card">
+              <div class="card-header">
+                <h3>نمودار درآمد و هزینه (۶ ماه اخیر)</h3>
+                <div class="chart-legend">
+                  <span class="legend-item"><i class="dot dot-income"></i> فروش و درآمد</span>
+                  <span class="legend-item"><i class="dot dot-expense"></i> خرید و هزینه</span>
+                </div>
+              </div>
+              <div class="chart-container" id="revenueChart"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>کالاهای نیازمند شارژ مجدد</h3>
+                <button class="btn-link" onclick="app.switchTab('inventory')">مشاهده انبار</button>
+              </div>
+              <div class="list-container" id="lowStockList"></div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="card">
+              <div class="card-header">
+                <h3>آخرین تراکنش‌های مالی</h3>
+                <button class="btn-link" onclick="app.switchTab('accounting')">همه اسناد</button>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>شماره سند</th>
+                      <th>تاریخ</th>
+                      <th>شرح</th>
+                      <th>نوع</th>
+                      <th class="num-col">مبلغ</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recentTransactionsTable"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>موجودی حساب‌ها و صندوق</h3>
+                <button class="btn-link" onclick="app.switchTab('accounting')">مدیریت خزانه</button>
+              </div>
+              <div class="list-container" id="bankAccountsSummary"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. INVENTORY TAB -->
+        <section class="tab-panel" id="tab-inventory">
+          <!-- Sub-tab switcher to keep inventory super clean -->
+          <div class="subtab-bar">
+            <div class="segmented-control" role="tablist">
+              <button class="seg-btn active" data-inv-view="products" onclick="app.switchInventoryView('products')">موجودی کالاها</button>
+              <button class="seg-btn" data-inv-view="movements" onclick="app.switchInventoryView('movements')">کاردکس انبار</button>
+            </div>
+            <div class="toolbar-actions">
+              <button class="btn btn-outline" onclick="app.openModal('stockMovementModal')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+                <span>ثبت ورود / خروج دستی</span>
+              </button>
+              <button class="btn btn-primary" onclick="app.openProductModal()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                <span>کالای جدید</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="invViewProducts">
+            <div class="toolbar">
+              <div class="search-filters inv-filter-with-scan">
+                <div class="search-box search-with-scan">
+                  <input type="text" id="inventorySearch" placeholder="جستجوی نام کالا، کد، بارکد یا دسته‌بندی..." />
+                  <button type="button" class="scan-inline-btn" onclick="app.openScanner('search')" title="اسکن بارکد یا QR Code" aria-label="اسکن بارکد">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
+                  </button>
+                </div>
+                <select id="inventoryWarehouseFilter" class="form-select">
+                  <option value="all">همه انبارها</option>
+                </select>
+                <select id="inventoryCategoryFilter" class="form-select">
+                  <option value="all">همه دسته‌بندی‌ها</option>
+                </select>
+                <select id="inventoryStockFilter" class="form-select">
+                  <option value="all">همه وضعیت‌ها</option>
+                  <option value="in_stock">موجود در انبار</option>
+                  <option value="low_stock">کمبود موجودی</option>
+                  <option value="out_of_stock">ناموجود (صفر)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>فهرست کالاهای انبار</h3>
+                <span class="text-muted" id="inventoryTotalCount"></span>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>کد</th>
+                      <th>نام کالا</th>
+                      <th>انبار</th>
+                      <th class="num-col">موجودی</th>
+                      <th class="num-col">میانگین خرید</th>
+                      <th class="num-col">قیمت فروش</th>
+                      <th class="num-col">ارزش موجودی</th>
+                      <th>وضعیت</th>
+                      <th>عملیات</th>
+                    </tr>
+                  </thead>
+                  <tbody id="inventoryTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="invViewMovements" style="display:none;">
+            <div class="card">
+              <div class="card-header">
+                <h3>کاردکس و تاریخچه گردش انبار</h3>
+                <span class="text-muted">تمام ورود و خروج‌های خودکار و دستی</span>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>تاریخ</th>
+                      <th>کالا</th>
+                      <th>انبار</th>
+                      <th>نوع</th>
+                      <th>تعداد</th>
+                      <th>مانده جدید</th>
+                      <th>مرجع / توضیحات</th>
+                    </tr>
+                  </thead>
+                  <tbody id="stockMovementsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. INVOICES TAB -->
+        <section class="tab-panel" id="tab-invoices">
+          <div class="toolbar">
+            <div class="search-filters">
+              <div class="search-box">
+                <input type="text" id="invoiceSearch" placeholder="جستجوی شماره فاکتور یا نام مشتری..." />
+              </div>
+              <div class="segmented-control" id="invoiceFilterPills">
+                <button class="seg-btn active" data-val="all" onclick="app.setInvoiceFilter('all', this)">همه</button>
+                <button class="seg-btn" data-val="sale" onclick="app.setInvoiceFilter('sale', this)">فروش</button>
+                <button class="seg-btn" data-val="purchase" onclick="app.setInvoiceFilter('purchase', this)">خرید</button>
+              </div>
+            </div>
+            <div class="toolbar-actions">
+              <button class="btn btn-secondary" onclick="app.openQuickInvoice('purchase')">
+                + فاکتور خرید
+              </button>
+              <button class="btn btn-primary" onclick="app.openQuickInvoice('sale')">
+                + فاکتور فروش
+              </button>
+            </div>
+          </div>
+
+          <!-- New Invoice Form Card (Collapsible, Step-Guided) -->
+          <div class="card mb-20" id="invoiceFormCard" style="display:none;">
+            <div class="card-header">
+              <div>
+                <h3 id="invoiceFormTitle">صدور فاکتور فروش جدید</h3>
+                <small class="text-muted">با ثبت فاکتور، موجودی انبار و سند مالی به‌صورت خودکار به‌روز می‌شود.</small>
+              </div>
+              <button class="btn btn-sm btn-outline" onclick="app.closeInvoiceForm()">
+                <span>بستن فرم</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              </button>
+            </div>
+            <form id="invoiceForm" class="p-20">
+              <input type="hidden" id="invoiceType" value="sale" />
+              <div class="form-grid-4">
+                <div class="form-group">
+                  <label>شماره فاکتور</label>
+                  <input type="text" id="invoiceNumber" class="form-control" readonly />
+                </div>
+                <div class="form-group">
+                  <label>نوع فاکتور</label>
+                  <select id="invoiceTypeSelect" class="form-select" onchange="app.handleInvoiceTypeChange(this.value)">
+                    <option value="sale">فاکتور فروش</option>
+                    <option value="purchase">فاکتور خرید</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>طرف حساب</label>
+                  <select id="invoiceContact" class="form-select" required></select>
+                </div>
+                <div class="form-group">
+                  <label>تاریخ صدور</label>
+                  <input type="text" id="invoiceDate" class="form-control" placeholder="1405/08/23" required />
+                </div>
+              </div>
+
+              <div class="invoice-items-section">
+                <div class="section-subtitle">
+                  <h4>اقلام فاکتور</h4>
+                  <div class="action-btns">
+                    <button type="button" class="btn btn-sm btn-outline" onclick="app.openScanner('invoice')">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
+                      <span>اسکن بارکد / QR</span>
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline" onclick="app.addInvoiceRow()">+ افزودن ردیف کالا</button>
+                  </div>
+                </div>
+                <div class="table-responsive">
+                  <table class="data-table invoice-items-table">
+                    <thead>
+                      <tr>
+                        <th style="width: 36%">انتخاب کالا</th>
+                        <th style="width: 14%">تعداد</th>
+                        <th style="width: 20%">مبلغ واحد (تومان)</th>
+                        <th style="width: 20%">جمع ردیف</th>
+                        <th style="width: 10%">حذف</th>
+                      </tr>
+                    </thead>
+                    <tbody id="invoiceItemsBody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="invoice-footer-grid">
+                <div class="form-group">
+                  <label>نحوه تسویه</label>
+                  <select id="invoicePaymentStatus" class="form-select">
+                    <option value="paid">نقدی / تسویه کامل</option>
+                    <option value="credit">نسیه (در حساب طرف‌حساب)</option>
+                  </select>
+                  <label class="mt-10">حساب بانکی یا صندوق</label>
+                  <select id="invoiceAccount" class="form-select"></select>
+                  <label class="mt-10">توضیحات (اختیاری)</label>
+                  <input type="text" id="invoiceNote" class="form-control" placeholder="شماره پیگیری، شرایط تحویل یا یادداشت..." />
+                </div>
+
+                <div class="invoice-totals-box">
+                  <div class="total-row">
+                    <span>جمع اقلام:</span>
+                    <strong id="invSubtotal">0 تومان</strong>
+                  </div>
+                  <div class="total-row">
+                    <span>تخفیف (تومان):</span>
+                    <input type="number" id="invDiscount" class="form-control form-control-sm" value="0" min="0" oninput="app.recalcInvoiceTotals()" />
+                  </div>
+                  <div class="total-row">
+                    <span>مالیات (٪):</span>
+                    <input type="number" id="invTaxRate" class="form-control form-control-sm" value="10" min="0" max="100" oninput="app.recalcInvoiceTotals()" />
+                  </div>
+                  <div class="total-row grand-total">
+                    <span>مبلغ قابل پرداخت:</span>
+                    <strong id="invGrandTotal">0 تومان</strong>
+                  </div>
+                  <div class="form-actions mt-15">
+                    <button type="submit" class="btn btn-primary btn-block">ثبت نهایی فاکتور</button>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Invoices List -->
+          <div class="card">
+            <div class="card-header">
+              <h3>فهرست فاکتورهای ثبت‌شده</h3>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>شماره</th>
+                    <th>نوع</th>
+                    <th>طرف حساب</th>
+                    <th>تاریخ</th>
+                    <th>اقلام</th>
+                    <th class="num-col">مبلغ کل</th>
+                    <th>وضعیت</th>
+                    <th>عملیات</th>
+                  </tr>
+                </thead>
+                <tbody id="invoicesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. ACCOUNTING & TREASURY TAB -->
+        <section class="tab-panel" id="tab-accounting">
+          <div class="stats-grid stats-grid-3" id="accountingBankCards"></div>
+
+          <div class="toolbar">
+            <div class="search-filters">
+              <div class="search-box">
+                <input type="text" id="accountingSearch" placeholder="جستجو در شرح یا شماره سند..." />
+              </div>
+              <div class="segmented-control" id="accountingFilterPills">
+                <button class="seg-btn active" data-val="all" onclick="app.setAccountingFilter('all', this)">همه</button>
+                <button class="seg-btn" data-val="income" onclick="app.setAccountingFilter('income', this)">دریافت</button>
+                <button class="seg-btn" data-val="expense" onclick="app.setAccountingFilter('expense', this)">پرداخت</button>
+              </div>
+            </div>
+            <div class="toolbar-actions">
+              <button class="btn btn-outline" onclick="app.openModal('accountModal')">
+                + حساب / صندوق جدید
+              </button>
+              <button class="btn btn-primary" onclick="app.openModal('transactionModal')">
+                + ثبت دریافت / پرداخت
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>دفتر روزنامه و گردش خزانه</h3>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>شماره سند</th>
+                    <th>تاریخ</th>
+                    <th>سرفصل</th>
+                    <th>شرح تراکنش</th>
+                    <th>حساب / صندوق</th>
+                    <th class="num-col">پرداختی (خروجی)</th>
+                    <th class="num-col">دریافتی (ورودی)</th>
+                    <th>عملیات</th>
+                  </tr>
+                </thead>
+                <tbody id="accountingTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. CONTACTS TAB -->
+        <section class="tab-panel" id="tab-contacts">
+          <div class="toolbar">
+            <div class="search-filters">
+              <div class="search-box">
+                <input type="text" id="contactSearch" placeholder="جستجوی نام، شرکت یا شماره تماس..." />
+              </div>
+              <div class="segmented-control" id="contactFilterPills">
+                <button class="seg-btn active" data-val="all" onclick="app.setContactFilter('all', this)">همه</button>
+                <button class="seg-btn" data-val="customer" onclick="app.setContactFilter('customer', this)">مشتریان</button>
+                <button class="seg-btn" data-val="supplier" onclick="app.setContactFilter('supplier', this)">تامین‌کنندگان</button>
+              </div>
+            </div>
+            <div class="toolbar-actions">
+              <button class="btn btn-primary" onclick="app.openModal('contactModal')">
+                + طرف‌حساب جدید
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>فهرست مشتریان و تامین‌کنندگان</h3>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>کد</th>
+                    <th>نام / شرکت</th>
+                    <th>نقش</th>
+                    <th>تماس</th>
+                    <th>وضعیت حساب</th>
+                    <th class="num-col">مانده</th>
+                    <th>عملیات</th>
+                  </tr>
+                </thead>
+                <tbody id="contactsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. REPORTS TAB -->
+        <section class="tab-panel" id="tab-reports">
+          <div class="toolbar">
+            <div>
+              <h3>خلاصه سود و زیان و ارزش انبار</h3>
+              <span class="text-muted">محاسبه خودکار بر اساس میانگین موزون و اسناد ثبت‌شده</span>
+            </div>
+            <div class="toolbar-actions">
+              <button class="btn btn-outline" onclick="app.exportInventoryCSV()">خروجی اکسل انبار</button>
+              <button class="btn btn-outline" onclick="app.exportAccountingCSV()">خروجی اکسل حسابداری</button>
+              <button class="btn btn-danger-outline" onclick="app.resetDemoData()">بازنشانی داده‌ها</button>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="card">
+              <div class="card-header">
+                <h3>صورت سود و زیان دوره</h3>
+              </div>
+              <div class="p-20" id="profitLossSummary"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>ارزش انبار به تفکیک دسته‌بندی</h3>
+              </div>
+              <div class="p-20" id="categoryValuationReport"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. SETTINGS TAB -->
+        <section class="tab-panel" id="tab-settings">
+          <div class="settings-grid">
+            <!-- Card 1: Store Profile -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>معرفی فروشگاه / کسب‌وکار شما</h3>
+                  <small class="text-muted">ترازپرداز نرم‌افزار شماست؛ اطلاعات فروشگاه خود را اینجا ثبت کنید</small>
+                </div>
+              </div>
+              <form id="settingsBusinessForm" class="p-20">
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label>نام فروشگاه / شرکت شما</label>
+                    <input type="text" id="setCompanyName" class="form-control" placeholder="مثلاً فروشگاه دیجیتال پارس" />
+                  </div>
+                  <div class="form-group">
+                    <label>نوع فعالیت</label>
+                    <select id="setBusinessType" class="form-select">
+                      <option value="فروشگاهی / بازرگانی">فروشگاهی / بازرگانی</option>
+                      <option value="پخش و توزیع">پخش و توزیع</option>
+                      <option value="تولیدی">تولیدی</option>
+                      <option value="خدماتی">خدماتی</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>سال مالی فعال</label>
+                    <input type="text" id="setFiscalYear" class="form-control" placeholder="۱۴۰۵" />
+                  </div>
+                  <div class="form-group">
+                    <label>نرخ پیش‌فرض ارزش افزوده (٪)</label>
+                    <input type="number" id="setDefaultTax" class="form-control" min="0" max="100" value="10" />
+                  </div>
+                  <div class="form-group">
+                    <label>شماره تماس فروشگاه</label>
+                    <input type="text" id="setCompanyPhone" class="form-control" placeholder="021-88001122" />
+                  </div>
+                  <div class="form-group">
+                    <label>کد اقتصادی / شناسه (اختیاری)</label>
+                    <input type="text" id="setEconomicCode" class="form-control" placeholder="مثلاً 411122334455" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>آدرس فروشگاه (نمایش در چاپ فاکتور)</label>
+                  <input type="text" id="setCompanyAddress" class="form-control" placeholder="تهران، خیابان ولیعصر..." />
+                </div>
+                <div class="settings-actions">
+                  <button type="submit" class="btn btn-primary">ذخیره مشخصات فروشگاه</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Card 2: Accounting, Inventory & Display Preferences -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>تنظیمات مالی، انبار و ظاهر</h3>
+                  <small class="text-muted">تغییرات این بخش بلافاصله در کل برنامه اعمال می‌شوند</small>
+                </div>
+              </div>
+              <div class="p-20 settings-list">
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <strong>واحد نمایش مبالغ</strong>
+                    <span>تغییر بین نمایش تومان و ریال در همه گزارش‌ها</span>
+                  </div>
+                  <div class="segmented-control" id="setUnitControl">
+                    <button type="button" class="seg-btn" data-set-unit="toman" onclick="app.setCurrencyUnit('toman')">تومان</button>
+                    <button type="button" class="seg-btn" data-set-unit="rial" onclick="app.setCurrencyUnit('rial')">ریال</button>
+                  </div>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <strong>تم ظاهری برنامه</strong>
+                    <span>انتخاب حالت روشن یا تاریک متناسب با نور محیط</span>
+                  </div>
+                  <div class="segmented-control" id="setThemeControl">
+                    <button type="button" class="seg-btn" data-set-theme="light" onclick="app.setTheme('light')">روشن</button>
+                    <button type="button" class="seg-btn" data-set-theme="dark" onclick="app.setTheme('dark')">تاریک</button>
+                  </div>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <strong>روش ارزیابی موجودی انبار</strong>
+                    <span>محاسبه بهای تمام‌شده کالاهای انبار</span>
+                  </div>
+                  <div class="segmented-control" id="setCostingControl">
+                    <button type="button" class="seg-btn" data-set-costing="moving_avg" onclick="app.setCostingMethod('moving_avg')">میانگین موزون</button>
+                    <button type="button" class="seg-btn" data-set-costing="fifo" onclick="app.setCostingMethod('fifo')">FIFO</button>
+                  </div>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <strong>جلوگیری از موجودی منفی</strong>
+                    <span>مانع ثبت فروش یا خروج بیشتر از موجودی انبار می‌شود</span>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="setPreventNegative" onchange="app.setPreventNegative(this.checked)" />
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: Store Warehouses Manager -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>انبارهای فروشگاه شما</h3>
+                  <small class="text-muted">انبارها و شعب مورد نیاز خود را تعریف یا حذف کنید</small>
+                </div>
+              </div>
+              <div class="p-20">
+                <form id="addWarehouseForm" class="inline-add-form">
+                  <input type="text" id="newWarehouseName" class="form-control" placeholder="نام انبار جدید (مثلاً انبار شعبه غرب)..." required />
+                  <button type="submit" class="btn btn-primary btn-sm">+ افزودن انبار</button>
+                </form>
+                <div class="tag-manage-list" id="warehousesManageList"></div>
+              </div>
+            </div>
+
+            <!-- Card 4: Store Bank Accounts & Cash Boxes Manager -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>حساب‌های بانکی و صندوق‌های شما</h3>
+                  <small class="text-muted">حساب‌های بانکی، کارتخوان و صندوق‌های فروشگاه را تعریف کنید</small>
+                </div>
+                <button type="button" class="btn btn-sm btn-primary" onclick="app.openModal('accountModal')">+ حساب جدید</button>
+              </div>
+              <div class="p-20">
+                <div class="tag-manage-list" id="accountsManageList"></div>
+              </div>
+            </div>
+
+            <!-- Card 5: Data & Backup -->
+            <div class="card settings-full">
+              <div class="card-header">
+                <div>
+                  <h3>پشتیبان‌گیری و مدیریت داده‌ها</h3>
+                  <small class="text-muted">اطلاعات فروشگاه شما به‌صورت محلی ذخیره می‌شود؛ مرتباً نسخه پشتیبان بگیرید</small>
+                </div>
+              </div>
+              <div class="p-20 settings-backup-bar">
+                <button type="button" class="btn btn-primary" onclick="app.exportBackup()">دانلود فایل پشتیبان (JSON)</button>
+                <label class="btn btn-outline" for="importBackupInput">بازیابی اطلاعات از فایل</label>
+                <button type="button" class="btn btn-outline" onclick="app.exportInventoryCSV()">خروجی اکسل انبار</button>
+                <button type="button" class="btn btn-danger-outline" onclick="app.resetDemoData()">بازنشانی به داده‌های نمونه</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: Product Add/Edit -->
+  <div class="modal-backdrop" id="productModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h3 id="productModalTitle">تعریف کالای جدید</h3>
+        </div>
+        <button class="close-btn" onclick="app.closeModal('productModal')" aria-label="بستن">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="productForm" class="modal-body">
+        <input type="hidden" id="prodId" />
+        <div class="form-group">
+          <label>بارکد / QR Code محصول (قابل اسکن با دستگاه بارکدخوان یا دوربین)</label>
+          <div class="barcode-input-group">
+            <input type="text" id="prodBarcode" class="form-control" dir="ltr" placeholder="بارکد را اسکن یا وارد کنید..." />
+            <button type="button" class="btn btn-sm btn-outline" onclick="app.generateProductBarcode()" title="تولید بارکد خودکار">تولید خودکار</button>
+            <button type="button" class="btn btn-sm btn-secondary" onclick="app.openScanner('product')" title="اسکن با دوربین">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
+              <span>اسکن</span>
+            </button>
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>کد کالا (SKU)</label>
+            <input type="text" id="prodSku" class="form-control" placeholder="مثلاً PRD-107" required />
+          </div>
+          <div class="form-group">
+            <label>نام کالا</label>
+            <input type="text" id="prodName" class="form-control" placeholder="نام کامل کالا..." required />
+          </div>
+          <div class="form-group">
+            <label>دسته‌بندی</label>
+            <input type="text" id="prodCategory" class="form-control" placeholder="مثلاً تجهیزات الکترونیک" required />
+          </div>
+          <div class="form-group">
+            <label>انبار</label>
+            <select id="prodWarehouse" class="form-select">
+              <option value="انبار مرکزی">انبار مرکزی</option>
+              <option value="انبار فروشگاه">انبار فروشگاه</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>واحد شمارش</label>
+            <select id="prodUnit" class="form-select">
+              <option value="عدد">عدد</option>
+              <option value="بسته">بسته</option>
+              <option value="کارتن">کارتن</option>
+              <option value="کیلوگرم">کیلوگرم</option>
+              <option value="متر">متر</option>
+              <option value="دستگاه">دستگاه</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>موجودی اولیه</label>
+            <input type="number" id="prodStock" class="form-control" min="0" required />
+          </div>
+          <div class="form-group">
+            <label>قیمت خرید واحد (تومان)</label>
+            <input type="number" id="prodBuyPrice" class="form-control" min="0" required />
+          </div>
+          <div class="form-group">
+            <label>قیمت فروش واحد (تومان)</label>
+            <input type="number" id="prodSellPrice" class="form-control" min="0" required />
+          </div>
+          <div class="form-group">
+            <label>نقطه هشدار کمبود</label>
+            <input type="number" id="prodMinStock" class="form-control" min="0" value="5" required />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="app.closeModal('productModal')">انصراف</button>
+          <button type="submit" class="btn btn-primary">ذخیره کالا</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Stock Movement (In/Out) -->
+  <div class="modal-backdrop" id="stockMovementModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>ثبت ورود و خروج دستی انبار</h3>
+        <button class="close-btn" onclick="app.closeModal('stockMovementModal')" aria-label="بستن">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="stockMovementForm" class="modal-body">
+        <p class="modal-hint">برای ثبت انبارگردانی، مصرف داخلی یا ضایعات از این فرم استفاده کنید.</p>
+        <div class="form-group">
+          <label>انتخاب کالا</label>
+          <select id="moveProductId" class="form-select" required></select>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>نوع عملیات</label>
+            <select id="moveType" class="form-select" required>
+              <option value="in">ورود به انبار (افزایش موجودی)</option>
+              <option value="out">خروج از انبار (کاهش موجودی)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>تعداد</label>
+            <input type="number" id="moveQty" class="form-control" min="1" value="1" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>توضیحات / علت</label>
+          <input type="text" id="moveNote" class="form-control" placeholder="مثلاً انبارگردانی یا تحویل داخلی..." required />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="app.closeModal('stockMovementModal')">انصراف</button>
+          <button type="submit" class="btn btn-primary">ثبت در کاردکس</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Accounting Transaction -->
+  <div class="modal-backdrop" id="transactionModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>ثبت دریافت یا پرداخت وجه</h3>
+        <button class="close-btn" onclick="app.closeModal('transactionModal')" aria-label="بستن">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="transactionForm" class="modal-body">
+        <p class="modal-hint">موجودی حساب بانکی و مانده طرف‌حساب انتخاب‌شده به‌صورت خودکار به‌روز می‌شود.</p>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>نوع تراکنش</label>
+            <select id="trxType" class="form-select" required>
+              <option value="income">دریافت پول (ورودی به حساب)</option>
+              <option value="expense">پرداخت پول (خروجی از حساب)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>سرفصل / دسته‌بندی</label>
+            <select id="trxCategory" class="form-select" required>
+              <option value="فروش کالا و خدمات">فروش کالا و خدمات</option>
+              <option value="تسویه حساب مشتری">تسویه حساب مشتری</option>
+              <option value="خرید کالا و مواد">خرید کالا و مواد</option>
+              <option value="حقوق و دستمزد">حقوق و دستمزد</option>
+              <option value="اجاره و قبوض">اجاره و قبوض</option>
+              <option value="حمل و نقل و لجستیک">حمل و نقل و لجستیک</option>
+              <option value="سایر درآمد/هزینه‌ها">سایر درآمد/هزینه‌ها</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>مبلغ (تومان)</label>
+            <input type="number" id="trxAmount" class="form-control" min="1000" required />
+          </div>
+          <div class="form-group">
+            <label>حساب بانکی / صندوق</label>
+            <select id="trxAccount" class="form-select" required></select>
+          </div>
+          <div class="form-group">
+            <label>طرف حساب (اختیاری)</label>
+            <select id="trxContact" class="form-select"></select>
+          </div>
+          <div class="form-group">
+            <label>تاریخ سند</label>
+            <input type="text" id="trxDate" class="form-control" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>شرح کوتاه</label>
+          <input type="text" id="trxDesc" class="form-control" placeholder="مثلاً واریز بابت تسویه فاکتور..." required />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="app.closeModal('transactionModal')">انصراف</button>
+          <button type="submit" class="btn btn-primary">ثبت سند</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Contact Add -->
+  <div class="modal-backdrop" id="contactModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>افزودن مشتری یا تامین‌کننده</h3>
+        <button class="close-btn" onclick="app.closeModal('contactModal')" aria-label="بستن">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="contactForm" class="modal-body">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>نام شخص یا شرکت</label>
+            <input type="text" id="cntName" class="form-control" placeholder="مثلاً شرکت پارس گستر" required />
+          </div>
+          <div class="form-group">
+            <label>نقش</label>
+            <select id="cntType" class="form-select">
+              <option value="customer">مشتری (خریدار)</option>
+              <option value="supplier">تامین‌کننده (فروشنده)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>شماره تماس</label>
+            <input type="text" id="cntPhone" class="form-control" placeholder="0912..." required />
+          </div>
+          <div class="form-group">
+            <label>مانده حساب اولیه (تومان)</label>
+            <input type="number" id="cntBalance" class="form-control" value="0" />
+            <small class="text-muted">مثبت = طلب ما | منفی = بدهی ما</small>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="app.closeModal('contactModal')">انصراف</button>
+          <button type="submit" class="btn btn-primary">ذخیره طرف‌حساب</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Invoice Print Preview -->
+  <div class="modal-backdrop" id="invoicePrintModal">
+    <div class="modal modal-lg">
+      <div class="modal-header no-print">
+        <h3>پیش‌نمایش و چاپ فاکتور</h3>
+        <div>
+          <button class="btn btn-primary btn-sm" onclick="window.print()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+            <span>چاپ فاکتور</span>
+          </button>
+          <button class="close-btn" onclick="app.closeModal('invoicePrintModal')" aria-label="بستن">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body" id="invoicePrintContent"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: Add Bank Account / Cash Box -->
+  <div class="modal-backdrop" id="accountModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>تعریف حساب بانکی یا صندوق جدید</h3>
+        <button class="close-btn" onclick="app.closeModal('accountModal')" aria-label="بستن">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="accountForm" class="modal-body">
+        <div class="form-group">
+          <label>نام حساب بانکی یا صندوق</label>
+          <input type="text" id="accName" class="form-control" placeholder="مثلاً بانک صادرات - کارتخوان شعبه ۱" required />
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>نوع حساب</label>
+            <select id="accType" class="form-select">
+              <option value="bank">حساب بانکی / کارتخوان</option>
+              <option value="cash">صندوق نقدی / تنخواه</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>موجودی اولیه (تومان)</label>
+            <input type="number" id="accBalance" class="form-control" value="0" min="0" required />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="app.closeModal('accountModal')">انصراف</button>
+          <button type="submit" class="btn btn-primary">ذخیره حساب</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Barcode & QR Code Scanner -->
+  <div class="modal-backdrop" id="scannerModal">
+    <div class="modal scanner-modal">
+      <div class="modal-header">
+        <h3>اسکنر بارکد و QR Code</h3>
+        <button class="close-btn" onclick="app.closeScanner()" aria-label="بستن">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="scanner-viewport" id="scannerViewport">
+          <video id="scannerVideo" autoplay playsinline muted></video>
+          <div class="scanner-frame" aria-hidden="true"><span></span></div>
+          <div class="scanner-status" id="scannerStatus">دوربین را مقابل بارکد یا QR Code بگیرید یا با دستگاه بارکدخوان اسکن کنید</div>
+        </div>
+        <form id="manualScanForm" class="scanner-manual-box">
+          <label>ورود مستقیم با دستگاه بارکدخوان (USB / Bluetooth) یا دستی:</label>
+          <div class="inline-add-form">
+            <input type="text" id="manualBarcodeInput" class="form-control" dir="ltr" placeholder="بارکد یا کد QR را اسکن کرده و Enter بزنید..." autocomplete="off" />
+            <button type="submit" class="btn btn-primary btn-sm">تایید کد</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Product Barcode & QR Label Preview -->
+  <div class="modal-backdrop" id="barcodePreviewModal">
+    <div class="modal confirm-modal">
+      <div class="modal-header no-print">
+        <h3>برچسب بارکد و QR کالا</h3>
+        <div>
+          <button class="btn btn-primary btn-sm" onclick="window.print()">چاپ برچسب</button>
+          <button class="close-btn" onclick="app.closeModal('barcodePreviewModal')" aria-label="بستن">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body" id="barcodePreviewContent"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: Custom Confirm Dialog -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal confirm-modal">
+      <div class="confirm-body">
+        <div class="confirm-icon is-danger" id="confirmModalIcon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+        </div>
+        <h3 id="confirmModalTitle">تایید عملیات</h3>
+        <p id="confirmModalMessage">آیا از انجام این عملیات اطمینان دارید؟</p>
+      </div>
+      <div class="confirm-footer">
+        <button type="button" class="btn btn-outline" id="confirmCancelBtn">انصراف</button>
+        <button type="button" class="btn btn-danger" id="confirmOkBtn">بله، تایید</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
