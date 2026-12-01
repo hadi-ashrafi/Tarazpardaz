@@ -2,12 +2,21 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ترازپرداز — سامانه هوشمند انبار و حسابداری</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="ترازپرداز — وب‌اپ جامع مدیریت انبار، فاکتور خرید و فروش، خزانه‌داری و گزارشات مالی" />
+  <meta name="theme-color" content="#d87943" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ترازپرداز" />
+  <title>ترازپرداز — وب‌اپ هوشمند انبار و حسابداری</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="./src/styles/main.css" />
 </head>
 <body>
   <div class="app-layout" id="appLayout">
@@ -780,6 +789,7 @@
                 </div>
               </div>
               <div class="p-20 settings-backup-bar">
+                <button type="button" class="btn btn-secondary" id="pwaInstallBtn" style="display:none;">نصب وب‌اپ روی دستگاه</button>
                 <button type="button" class="btn btn-primary" onclick="app.exportBackup()">دانلود فایل پشتیبان (JSON)</button>
                 <label class="btn btn-outline" for="importBackupInput">بازیابی اطلاعات از فایل</label>
                 <button type="button" class="btn btn-outline" onclick="app.exportInventoryCSV()">خروجی اکسل انبار</button>
@@ -1128,6 +1138,9 @@
   <!-- Toast Container -->
   <div class="toast-container" id="toastContainer"></div>
 
-  <script src="app.js"></script>
+  <script defer src="./src/js/config.js"></script>
+  <script defer src="./src/js/storage.js"></script>
+  <script defer src="./src/js/pwa.js"></script>
+  <script defer src="./src/js/app.js"></script>
 </body>
 </html>

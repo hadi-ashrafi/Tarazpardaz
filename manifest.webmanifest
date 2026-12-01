@@ -1,0 +1,57 @@
+{
+  "name": "ترازپرداز — سامانه هوشمند انبار و حسابداری",
+  "short_name": "ترازپرداز",
+  "description": "نرم‌افزار جامع و سبک مدیریت انبار، فاکتور خرید و فروش، خزانه‌داری و گزارشات مالی",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#d87943",
+  "background_color": "#121113",
+  "categories": ["business", "finance", "productivity"],
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "صدور فاکتور فروش",
+      "short_name": "فاکتور فروش",
+      "url": "./index.html?action=sale"
+    },
+    {
+      "name": "انبار و کالاها",
+      "short_name": "انبار",
+      "url": "./index.html?tab=inventory"
+    },
+    {
+      "name": "صندوق و بانک",
+      "short_name": "خزانه",
+      "url": "./index.html?tab=accounting"
+    }
+  ]
+}
